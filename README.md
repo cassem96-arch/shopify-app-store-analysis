@@ -3,6 +3,30 @@
 **Dashboard:** Shopify App Store Analysis
 **Reporting Period:** Latest available data (reviews posted July 11, 2018 to December 30, 2024)
 
+## At a glance
+
+| | |
+|---|---|
+| **Goal** | Show how merchant activity and satisfaction are changing on the Shopify App Store and what to do about it. |
+| **Method** | Power Query cleaning (8,240 raw reviews → 7,980 after removing 240 duplicates and 20 invalid ratings), a star schema (`apps`, `reviews`, DAX `dim_date`), and DAX time-intelligence measures (`SAMEPERIODLASTYEAR`, `TOTALYTD`, `TOTALMTD`, `DATEADD`). |
+| **Findings** | • 500 apps, 7,980 reviews, average rating **4.19**<br>• 3,804 reviews in 2024, **+76.8% YoY**; 2024 holds 47.7% of all reviews<br>• Developers replied to only **24.8%** of reviews (25.3% of 1–2 star vs. 24.9% of 4–5 star)<br>• Loyalty And Rewards has the lowest rating (4.01) and the highest 1–2 star share (6.9% vs. 3.2% overall) |
+| **Screenshot** | See [Dashboard screenshots](#dashboard-screenshots) below. |
+| **How to run** | Open `report.pbix` in Power BI Desktop. To refresh, keep `data/apps.csv` and `data/reviews.csv` in place (or update the paths in Transform data → Data source settings) and click **Refresh**. |
+
+## Dashboard screenshots
+
+**Overview page**: KPI cards (Total Apps, Total Reviews, Average Rating, Developer Reply %), slicers, reviews by month and by category
+
+![Overview page](screenshots/overview_page.png)
+
+**Trend Analysis page**: Reviews vs. prior year, YoY %, YTD and MTD (Year = 2024)
+
+![Trend Analysis page](screenshots/trend_analysis_page.png)
+
+**Data model**: star schema with `apps`, `reviews` and the DAX `dim_date` table
+
+![Model view](screenshots/model_view.png)
+
 ## Key Insight
 
 Review activity on the Shopify App Store is growing fast, but merchant satisfaction is flat and developers rarely reply.
